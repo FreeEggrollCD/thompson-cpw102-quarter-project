@@ -10,14 +10,15 @@ def check_dependencies() -> set[str]:
 
     return missing
 
-def get_dependencies(install: bool) -> bool:
+def get_dependencies(install: bool = False) -> str:
     missing = check_dependencies()
 
-    if missing and install:
+    if missing:
         subprocess.check_call([sys.executable, "-m", "pip", "install", *missing])
-        return True
-    else:
-        return False
+        return "Installed all dependencies"
+    elif not missing:
+        return "Dependncies already installed"
+    return "Something went wrong"
 
 if __name__ == "__main__":
     print(check_dependencies())
