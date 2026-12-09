@@ -1,2 +1,6 @@
+colorama
+pygments
+mdurl
+markdown-it-py
 rich
 tqdm
