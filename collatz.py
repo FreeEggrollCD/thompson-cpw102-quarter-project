@@ -23,9 +23,6 @@ def verify(loops:int, buffersize:int) -> bool:
 def collatz_conj(cores:int, buffer:int, loops:int) -> int | Exception:
     verified_count:int = 0
     unverified_count:int = 0
-
-    cores:int = cores
-    buffer:int = buffer
     
     bound_verify = partial(verify, buffersize = buffer)
 
