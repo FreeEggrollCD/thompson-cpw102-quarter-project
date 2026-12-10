@@ -1,0 +1,1 @@
+from benchmarks.cpu_benchmark_controller import CPUBenchmarkController
