@@ -4,3 +4,4 @@ mdurl
 markdown-it-py
 rich
 tqdm
+questionary
