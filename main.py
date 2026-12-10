@@ -59,26 +59,25 @@ def main(args: argparse.Namespace):
             cpu.set_active_cores(1)
 
             results = cpu.run_collatz(1000000, 1000000, 3)
-            for key, value in results.items():
-                print(f"{key}: {value}")
+            benchmark_display.display_benchmark_results(results, 1)
         if benchmark_type == "Multi Core":
             valid_cores = [str(i) for i in range(1, cpu.available_cores + 1)]
             cores = questionary.select("How many cores would you like to use?", choices=valid_cores).ask()
             cpu.set_active_cores(int(cores))
 
             results = cpu.run_collatz(1000000, 1000000, 3)
-            for key, value in results.items():
-                print(f"{key}: {value}")
+            benchmark_display.display_benchmark_results(results, cores)
         if benchmark_type == "All Cores":
             cpu.set_active_cores(cpu.available_cores)
 
             results = cpu.run_collatz(1000000, 1000000, 3)
-            for key, value in results.items():
-                print(f"{key}: {value}")
+            benchmark_display.display_benchmark_results(results, cpu.available_cores)
         if benchmark_type == "Scaling":
+            print("This will take a while...")
             results = cpu.benchmark_scaling()
             benchmark_display.display_scaling_results(results)
-
+    if benchmark_device == "Run GPU Benchmark":
+        print("COMING SOON!")
 
 
 if __name__ == "__main__":
