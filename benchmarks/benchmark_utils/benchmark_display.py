@@ -17,8 +17,6 @@ def display_scaling_results(results: dict):
         f"{'Median (s)':<16}"
         f"{'Minimum (s)':<16}"
         f"{'Maximum (s)':<16}"
-        f"{'Min MHz':<12}"
-        f"{'Max MHz':<12}"
         f"{'Speedup':<12}"
         f"{'Efficiency':<12}"
     )
